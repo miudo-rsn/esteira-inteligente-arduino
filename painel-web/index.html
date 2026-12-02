@@ -1,95 +1,223 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
+
+    <!-- Configurações básicas do documento -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
     <title>Monitoramento Esteira</title>
+
+    <!-- Importação do arquivo de estilos CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Importação da fonte Inter do Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
+
 <body>
+
+    <!-- =====================================================
+         CONTAINER PRINCIPAL
+         Agrupa todos os elementos do painel de monitoramento
+    ====================================================== -->
+
     <div id="web">
 
-        <!-- CABEÇALHO -->
+
+        <!-- =================================================
+             CABEÇALHO DO PAINEL
+             Exibe o título, o status da conexão e o botão
+             responsável por conectar ao Arduino
+        ================================================== -->
+
         <div id="cabeca">
 
+            <!-- Título e descrição do sistema -->
             <div id="titulo">
+
                 <b>Monitoramento da Esteira</b>
+
+                <!-- Texto complementar do cabeçalho -->
                 <div id="subtitulo">
                     Contagem de pacotes e alertas em tempo real
                 </div>
+
             </div>
 
+            <!-- Indicador visual do estado da conexão -->
             <div id="status">
+
+                <!-- Bolinha que representa o estado da conexão -->
                 <div id="bolinha"></div>
+
+                <!-- Texto atualizado pelo JavaScript -->
                 <b id="status_texto">Arduino desconectado</b>
+
             </div>
 
+            <!-- Botão utilizado para conectar ao Arduino -->
             <button id="x">Conectar</button>
 
         </div>
 
 
-        <!-- ALERTA (começa escondido) -->
+        <!-- =================================================
+             ÁREA DE ALERTAS
+             Exibe mensagens de atenção recebidas do Arduino.
+             Começa escondida e é exibida pelo JavaScript
+             quando uma situação de alerta é identificada.
+        ================================================== -->
+
         <div id="alertas" class="escondido">
 
+            <!-- Ícone visual de alerta -->
             <div id="icon_alerta">⚠</div>
 
+            <!-- Título e descrição do alerta -->
             <div id="alerta">
+
+                <!-- Título atualizado pelo JavaScript -->
                 <b id="alerta_titulo">ALERTA</b>
+
+                <!-- Descrição detalhada do alerta -->
                 <div id="alerta_detalhe">
                     Detalhe do alerta
                 </div>
+
             </div>
 
         </div>
 
 
-        <!-- TOTAIS DE PACOTES -->
+        <!-- =================================================
+             CARDS DE CONTAGEM DE PACOTES
+             Apresentam os totais, pacotes corretos e incorretos,
+             além das respectivas porcentagens.
+        ================================================== -->
+
         <div id="pacotes">
 
+
+            <!-- CARD: TOTAL DE PACOTES -->
+
             <div id="totais">
-                <div class="card_titulo cinza">📦 Total de pacotes</div>
+
+                <!-- Identificação do card -->
+                <div class="card_titulo cinza">
+                    📦 Total de pacotes
+                </div>
+
+                <!-- Quantidade total atualizada pelo JavaScript -->
                 <div class="numero" id="num_total">0</div>
-                <div class="card_rodape">Contados desde o início</div>
+
+                <!-- Informação complementar -->
+                <div class="card_rodape">
+                    Contados desde o início
+                </div>
+
             </div>
+
+
+            <!-- CARD: PACOTES CORRETOS -->
 
             <div id="corretos">
-                <div class="card_titulo verde">✓ Pacotes corretos</div>
+
+                <!-- Identificação do card -->
+                <div class="card_titulo verde">
+                    ✓ Pacotes corretos
+                </div>
+
+                <!-- Quantidade de pacotes que passaram diretamente -->
                 <div class="numero" id="num_corretos">0</div>
-                <div class="card_rodape">Passaram direto · <span id="perc_corretos">0,0</span>%</div>
+
+                <!-- Porcentagem de pacotes corretos em relação ao total -->
+                <div class="card_rodape">
+                    Passaram direto ·
+                    <span id="perc_corretos">0,0</span>%
+                </div>
+
             </div>
 
+
+            <!-- CARD: PACOTES INCORRETOS -->
+
             <div id="incorretos">
-                <div class="card_titulo laranja">✕ Pacotes errados</div>
+
+                <!-- Identificação do card -->
+                <div class="card_titulo laranja">
+                    ✕ Pacotes errados
+                </div>
+
+                <!-- Quantidade de pacotes separados pelo servomotor -->
                 <div class="numero" id="num_incorretos">0</div>
-                <div class="card_rodape">Jogados para fora · <span id="perc_incorretos">0,0</span>%</div>
+
+                <!-- Porcentagem de pacotes incorretos em relação ao total -->
+                <div class="card_rodape">
+                    Jogados para fora ·
+                    <span id="perc_incorretos">0,0</span>%
+                </div>
+
             </div>
 
         </div>
 
 
-        <!-- REGISTRO DE EVENTOS -->
+        <!-- =================================================
+             REGISTRO DE EVENTOS
+             Apresenta o histórico de acontecimentos do sistema,
+             como ativações, desativações e alertas.
+        ================================================== -->
+
         <div id="registro">
 
+            <!-- Cabeçalho da seção de eventos -->
             <div id="registro_cabeca">
+
                 <b id="registro_titulo">Registro de eventos</b>
+
             </div>
 
+            <!-- Cabeçalho das colunas da tabela de eventos -->
             <div class="linha cabecalho">
+
+                <!-- Horário em que o evento ocorreu -->
                 <div class="hora">Hora</div>
+
+                <!-- Categoria ou tipo do evento -->
                 <div class="tipo">Tipo</div>
+
+                <!-- Descrição detalhada do acontecimento -->
                 <div class="detalhe">Detalhe</div>
+
             </div>
 
-            <!-- As linhas de evento são colocadas aqui pelo JavaScript -->
+            <!--
+                Área destinada às linhas do histórico.
+                Os eventos são criados e inseridos dinamicamente
+                pelo JavaScript conforme os dados recebidos.
+            -->
             <div id="lista_eventos"></div>
 
         </div>
 
+
     </div>
 
-    <!-- O JavaScript fica por último, depois de todo o HTML -->
+
+    <!-- =====================================================
+         ARQUIVO JAVASCRIPT
+         Carregado ao final do body para garantir que os
+         elementos HTML já estejam disponíveis quando
+         o script for executado.
+    ====================================================== -->
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
