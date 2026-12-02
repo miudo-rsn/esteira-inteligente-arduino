@@ -4,7 +4,7 @@
   **Automação, classificação de pacotes e monitoramento em tempo real**
 </p>
 
-Projeto acadêmico desenvolvido para a Unidade Curricular **Sistemas de Comunicação e Redes**, do curso de Engenharia de Software do UniBH.
+Projeto acadêmico desenvolvido para a Unidade Curricular **Sistemas de Comunicação e Redes**, do curso de Engenharia de Software do Centro Universitário de Belo Horizonte (UniBH).
 
 O projeto consiste em uma esteira transportadora automatizada capaz de identificar e classificar pacotes por cor, verificar suas dimensões, controlar o acesso de operadores por RFID e monitorar o funcionamento por meio de um painel web.
 
@@ -72,7 +72,7 @@ O sistema integra sensores, atuadores e comunicação serial para realizar o con
 ```text
 esteira-inteligente-arduino/
 │
-├── arduino/
+├── Arduino/
 │   └── esteira/
 │       └── esteira.ino
 │
@@ -87,7 +87,6 @@ esteira-inteligente-arduino/
 ├── imagens/
 │
 ├── .gitignore
-├── LICENSE
 └── README.md
 ```
 
@@ -97,7 +96,7 @@ esteira-inteligente-arduino/
 
 1. Instale a [Arduino IDE](https://www.arduino.cc/en/software).
 2. Instale as bibliotecas `MFRC522` e `Adafruit TCS34725`.
-3. Abra o arquivo `arduino/esteira/esteira.ino`.
+3. Abra o arquivo `Arduino/esteira/esteira.ino`.
 4. Configure os UIDs das tags RFID conforme os cartões utilizados.
 5. Selecione a placa Arduino UNO e a porta correspondente.
 6. Envie o código para o Arduino.
@@ -137,6 +136,10 @@ O artigo completo apresenta o desenvolvimento, os componentes, a implementação
 
 **Curso:** Engenharia de Software
 
-## Licença
+## Direitos autorais
 
-Este projeto está disponível sob a licença [MIT](LICENSE).
+Copyright (c) 2026 Fabrício Rocha Souza Neves.
+
+Todos os direitos reservados.
+
+Este projeto está disponibilizado publicamente apenas para visualização e consulta. Sua reprodução, distribuição, modificação ou utilização comercial não é autorizada sem permissão prévia do autor.
