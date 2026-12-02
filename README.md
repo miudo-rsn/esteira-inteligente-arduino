@@ -131,6 +131,8 @@ O artigo completo apresenta o desenvolvimento, os componentes, a implementação
 
 **Fabrício Rocha Souza Neves**
 
+**Orientador:** Prof. Dr. Rodrigo Cezar
+
 **Instituição:** Centro Universitário de Belo Horizonte (UniBH)
 
 **Curso:** Engenharia de Software
