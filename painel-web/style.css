@@ -1,50 +1,101 @@
-body{
-    background-color: #0F172A;
-    font-family: Inter, system-ui, sans-serif;
-    color: white;
-    margin: 0;
-    padding: 30px 0;
+
+/*
+ * ============================================================
+ * PROJETO: ESTEIRA TRANSPORTADORA INTELIGENTE
+ * ARQUIVO: style.css
+ *
+ * DESCRIÇÃO:
+ * Responsável pela aparência visual do painel web, incluindo
+ * cores, espaçamentos, organização dos elementos, indicadores,
+ * cards de contagem, alertas e registro de eventos.
+ *
+ * FONTE PRINCIPAL: Inter
+ * TEMA: Escuro
+ * ============================================================
+ */
+
+
+/* ============================================================
+   1. CONFIGURAÇÕES GERAIS
+   ============================================================ */
+
+/* Define o estilo padrão de toda a página */
+body {
+    background-color: #0F172A;          /* Cor de fundo da página */
+    font-family: Inter, system-ui, sans-serif; /* Fonte principal */
+    color: white;                       /* Cor padrão dos textos */
+    margin: 0;                           /* Remove a margem padrão */
+    padding: 30px 0;                     /* Espaçamento superior e inferior */
 }
 
-#web{
+/* Define a largura máxima e centraliza o painel */
+#web {
     max-width: 80%;
     margin: auto;
 }
 
 
+/* ============================================================
+   2. CLASSES DE CORES
+   ============================================================ */
 
-.verde{ color: #4ADE80; }
-.laranja{ color: #FB923C; }
-.amarelo{ color: #FACC15; }
-.rosa{ color: #FCA5A5; }
-.cinza{ color: #A8B3C5; }
+/* Classes utilizadas para identificar visualmente
+   diferentes tipos de informações e eventos */
+
+.verde {
+    color: #4ADE80;     /* Verde: pacotes corretos e sucesso */
+}
+
+.laranja {
+    color: #FB923C;     /* Laranja: pacotes incorretos */
+}
+
+.amarelo {
+    color: #FACC15;     /* Amarelo: alertas de altura */
+}
+
+.rosa {
+    color: #FCA5A5;     /* Rosa: alertas e acessos recusados */
+}
+
+.cinza {
+    color: #A8B3C5;     /* Cinza: informações gerais */
+}
 
 
+/* ============================================================
+   3. CABEÇALHO DO PAINEL
+   ============================================================ */
 
-#cabeca{
+/* Organiza o título, o status da conexão e o botão
+   de conexão em uma única linha */
+#cabeca {
     display: flex;
     align-items: center;
     margin-bottom: 25px;
 }
 
-#titulo{
+/* Define a aparência do título principal */
+#titulo {
     color: white;
     font-size: 28px;
 }
 
-#subtitulo{
+/* Estiliza o texto abaixo do título */
+#subtitulo {
     color: #A8B3C5;
     font-size: 14px;
     font-weight: 400;
     margin-top: 5px;
 }
 
-#status{
+/* Organiza o indicador de conexão com o Arduino */
+#status {
     display: flex;
     align-items: center;
     gap: 10px;
     border-radius: 50px;
-    margin-left: auto;
+    margin-left: auto;       /* Empurra o status para a direita */
     margin-right: 10px;
     background-color: #1E293B;
     color: white;
@@ -52,14 +103,16 @@ body{
     padding: 10px 15px;
 }
 
-#bolinha{
+/* Cria a bolinha que indica o estado da conexão */
+#bolinha {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background-color: #F87171;
+    border-radius: 50%;      /* Transforma o elemento em um círculo */
+    background-color: #F87171; /* Vermelho: Arduino desconectado */
 }
 
-#x{
+/* Estiliza o botão de conexão e desconexão */
+#x {
     background-color: transparent;
     color: white;
     border: 1px solid #475569;
@@ -68,12 +121,16 @@ body{
     font-family: Inter, system-ui, sans-serif;
     font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: pointer;         /* Altera o cursor ao passar pelo botão */
 }
 
 
+/* ============================================================
+   4. ÁREA DE ALERTAS
+   ============================================================ */
 
-#alertas{
+/* Organiza a caixa de alerta, o ícone e as mensagens */
+#alertas {
     display: flex;
     align-items: center;
     gap: 15px;
@@ -84,17 +141,20 @@ body{
     margin-bottom: 25px;
 }
 
-#icon_alerta{
+/* Define o tamanho e a cor do ícone de alerta */
+#icon_alerta {
     font-size: 36px;
     color: white;
 }
 
-#alerta{
+/* Estiliza o título principal do alerta */
+#alerta {
     font-size: 20px;
     color: white;
 }
 
-#alerta_detalhe{
+/* Estiliza a descrição complementar do alerta */
+#alerta_detalhe {
     font-size: 14px;
     font-weight: 400;
     margin-top: 4px;
@@ -102,35 +162,45 @@ body{
 }
 
 
+/* ============================================================
+   5. CARDS DE CONTAGEM DE PACOTES
+   ============================================================ */
 
-
-#pacotes{
+/* Organiza os três cards horizontalmente */
+#pacotes {
     display: flex;
     gap: 15px;
     margin-bottom: 25px;
 }
 
-#totais, #corretos, #incorretos{
-    flex: 1;
+/* Define o estilo compartilhado pelos três cards */
+#totais, #corretos, #incorretos {
+    flex: 1;                  /* Divide o espaço igualmente */
     background-color: #1E293B;
     border-radius: 20px;
     padding: 25px;
 }
 
-#corretos{
+/* Adiciona uma borda verde na parte superior
+   do card de pacotes corretos */
+#corretos {
     border-top: 4px solid #4ADE80;
 }
 
-#incorretos{
+/* Adiciona uma borda laranja na parte superior
+   do card de pacotes incorretos */
+#incorretos {
     border-top: 4px solid #FB923C;
 }
 
-.card_titulo{
+/* Estiliza os títulos dos cards */
+.card_titulo {
     font-size: 18px;
     font-weight: 600;
 }
 
-.numero{
+/* Define a aparência dos números de contagem */
+.numero {
     color: white;
     font-size: 72px;
     font-weight: 800;
@@ -138,66 +208,92 @@ body{
     margin-bottom: 10px;
 }
 
-.card_rodape{
+/* Estiliza os textos complementares dos cards */
+.card_rodape {
     color: #A8B3C5;
     font-size: 16px;
 }
 
 
+/* ============================================================
+   6. REGISTRO DE EVENTOS
+   ============================================================ */
 
-#registro{
+/* Define o card que contém o histórico de eventos */
+#registro {
     background-color: #1E293B;
     border-radius: 20px;
     padding: 25px;
 }
 
-#registro_cabeca{
+/* Organiza o cabeçalho da seção de eventos */
+#registro_cabeca {
     display: flex;
     align-items: center;
     margin-bottom: 30px;
 }
 
-#registro_titulo{
+/* Estiliza o título do histórico */
+#registro_titulo {
     font-size: 22px;
 }
 
-.linha{
+/* Define a estrutura das linhas do histórico */
+.linha {
     display: flex;
     padding: 18px 0;
     border-bottom: 1px solid #334155;
     font-size: 18px;
 }
 
-.linha.ultima{
+/* Remove a borda inferior da última linha */
+.linha.ultima {
     border-bottom: none;
 }
 
-.linha.cabecalho{
+/* Estiliza o cabeçalho das colunas do histórico */
+.linha.cabecalho {
     color: #A8B3C5;
     font-size: 15px;
     font-weight: 600;
 }
 
-.hora{
+/* Define a largura e a cor da coluna de horário */
+.hora {
     width: 150px;
     color: #CBD5E1;
 }
 
-.tipo{
+/* Define a largura da coluna de tipo de evento */
+.tipo {
     width: 250px;
 }
 
-.detalhe{
+/* Faz a coluna de detalhes ocupar o espaço restante */
+.detalhe {
     flex: 1;
 }
 
 
-/* Esconde qualquer elemento que tenha a classe "escondido" */
-.escondido{
+/* ============================================================
+   7. CONTROLE DE VISIBILIDADE
+   ============================================================ */
+
+/* Esconde elementos que recebem a classe "escondido".
+   Utilizada pelo JavaScript para controlar a exibição
+   da caixa de alertas. */
+.escondido {
     display: none !important;
 }
 
-/* A ultima linha da lista nao precisa de linha embaixo */
-.linha:last-child{
+/* Remove a borda inferior da última linha do histórico */
+.linha:last-child {
     border-bottom: none;
 }
+
+
+/*
+ * ============================================================
+ * FIM DO ARQUIVO style.css
+ * ============================================================
+ */
