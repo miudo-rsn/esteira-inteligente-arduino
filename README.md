@@ -1,81 +1,140 @@
 # Esteira Transportadora Inteligente com Arduino
 
-Seleção de pacotes por cor, alerta de segurança e controle de acesso por RFID.
-Projeto da Unidade Curricular **Sistemas de Comunicação e Redes** – Engenharia de Software, UNIBH.
+<p align="center">
+  **Automação, classificação de pacotes e monitoramento em tempo real**
+</p>
 
-> ⚠️ Protótipo **exclusivamente didático**. O alerta de presença de pessoa (por cor) é apenas uma demonstração conceitual e não substitui dispositivos de segurança reais (NR-12).
+Projeto acadêmico desenvolvido para a Unidade Curricular **Sistemas de Comunicação e Redes**, do curso de Engenharia de Software do UniBH.
+
+O projeto consiste em uma esteira transportadora automatizada capaz de identificar e classificar pacotes por cor, verificar suas dimensões, controlar o acesso de operadores por RFID e monitorar o funcionamento por meio de um painel web.
+
+---
+
+## Sobre o projeto
+
+A proposta é desenvolver um protótipo de esteira inteligente que simula processos de automação utilizados em ambientes industriais e logísticos.
+
+O sistema integra sensores, atuadores e comunicação serial para realizar o controle da esteira e apresentar informações em uma interface web.
 
 ## Funcionalidades
 
-- Ativação/desativação por crachá RFID (RC522), registrando o nome do funcionário
-- Verificação da altura dos pacotes (sensor infravermelho) com parada da esteira
-- Classificação por cor (TCS34725): pacotes vermelhos são retirados por um servo
-- Alerta de possível presença de pessoa (cor amarela)
-- Contagem de pacotes corretos e incorretos
-- Painel web em tempo real via Web Serial API
+- **Controle de acesso por RFID:** ativação e desativação da esteira por meio de cartões ou tags, identificando o funcionário.
+- **Classificação por cor:** identificação de pacotes por meio do sensor TCS34725. Pacotes vermelhos são retirados da esteira por um servomotor.
+- **Verificação de altura:** identificação de pacotes acima do limite estabelecido, interrompendo o funcionamento da esteira.
+- **Monitoramento de presença:** identificação conceitual de possíveis situações de risco por meio da detecção da cor amarela.
+- **Contagem automática:** registro de pacotes corretos e incorretos.
+- **Painel web:** acompanhamento das informações e alertas em tempo real por comunicação serial.
 
-## Estrutura do repositório
+## Tecnologias utilizadas
 
-```
-esteira-inteligente/
-├── arduino/esteira/esteira.ino   # código do Arduino
-├── painel-web/                   # painel (HTML, CSS, JS)
-├── docs/Artigo_Esteira.pdf       # artigo completo
-└── imagens/                      # fotos do protótipo
-```
+| Tecnologia | Aplicação |
+|---|---|
+| C++ (Arduino) | Controle dos componentes eletrônicos |
+| HTML5 | Estrutura do painel web |
+| CSS3 | Estilização da interface |
+| JavaScript | Comunicação serial e atualização do painel |
+| Web Serial API | Comunicação entre navegador e Arduino |
+| Git e GitHub | Versionamento e armazenamento do projeto |
 
-## Hardware
+## Componentes eletrônicos
 
-Arduino UNO, leitor RFID RC522 + tags, sensor de cor TCS34725, 2× sensor IR de obstáculo,
-servo SG90, módulo relé 1 canal, motor CC com redução, 2 LEDs com resistores de 220 Ω,
-capacitor 1000 µF, capacitor cerâmico 100 nF, diodo 1N4007, fonte externa de 5 V com chave.
+- Arduino UNO
+- Leitor RFID RC522 e tags
+- Sensor de cor TCS34725
+- 2 sensores infravermelhos de obstáculo
+- Servomotor SG90
+- Módulo relé de 1 canal
+- Motor DC com redução
+- 2 LEDs e resistores de 220 Ω
+- Capacitor eletrolítico de 1000 µF
+- Capacitor cerâmico de 100 nF
+- Diodo 1N4007
+- Fonte externa de 5 V com chave
 
-## Pinagem
+## Pinagem do Arduino
 
-| Módulo | Pino Arduino | Observação |
+| Componente | Pino Arduino | Função |
 |---|---|---|
-| Relé (IN) | D2 | HIGH liga o motor |
-| IR de contagem | D4 | LOW = pacote detectado |
-| IR de altura | D6 | LOW = pacote alto demais |
-| LED vermelho (contagem) | D7 | via 220 Ω |
-| Servo SG90 | D9 | PWM |
-| LED verde (esteira ligada) | D10 | via 220 Ω |
-| RC522 SDA / RST | D5 / D3 | alimentar em **3,3 V** |
-| RC522 MOSI / MISO / SCK | D11 / D12 / D13 | SPI |
-| TCS34725 SDA / SCL | A4 / A5 | I²C |
+| Relé | D2 | Controle do motor |
+| Sensor IR de contagem | D4 | Detecção de pacotes |
+| Sensor IR de altura | D6 | Detecção de pacotes altos |
+| LED vermelho | D7 | Indicação de contagem |
+| Servomotor SG90 | D9 | Separação de pacotes |
+| LED verde | D10 | Indicação de esteira ligada |
+| RFID SDA / RST | D5 / D3 | Comunicação RFID |
+| RFID MOSI / MISO / SCK | D11 / D12 / D13 | Comunicação SPI |
+| Sensor TCS34725 SDA / SCL | A4 / A5 | Comunicação I²C |
 
-## Como usar
+**Atenção:** o módulo RFID RC522 deve ser alimentado com 3,3 V.
 
-### 1. Arduino
-1. Na Arduino IDE, instale as bibliotecas: **MFRC522**, **Adafruit TCS34725** (e a **Servo**, já inclusa).
-2. Abra `arduino/esteira/esteira.ino` e envie para o Arduino UNO.
-3. Ajuste os UIDs das suas tags no código (`0x23` e `0x06` são os das tags do projeto).
+## Estrutura do projeto
 
-### 2. Painel web
-1. Abra `painel-web/index.html` no **Google Chrome** ou **Microsoft Edge**.
-2. Feche o Monitor Serial da Arduino IDE (a porta só aceita uma conexão).
-3. Clique em **Conectar** e escolha a porta do Arduino.
+```text
+esteira-inteligente-arduino/
+│
+├── arduino/
+│   └── esteira/
+│       └── esteira.ino
+│
+├── painel-web/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── docs/
+│   └── Artigo_Esteira.pdf
+│
+├── imagens/
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## Como executar
+
+### 1. Configuração do Arduino
+
+1. Instale a [Arduino IDE](https://www.arduino.cc/en/software).
+2. Instale as bibliotecas `MFRC522` e `Adafruit TCS34725`.
+3. Abra o arquivo `arduino/esteira/esteira.ino`.
+4. Configure os UIDs das tags RFID conforme os cartões utilizados.
+5. Selecione a placa Arduino UNO e a porta correspondente.
+6. Envie o código para o Arduino.
+
+### 2. Execução do painel web
+
+1. Abra a pasta `painel-web`.
+2. Execute o arquivo `index.html` no Google Chrome ou Microsoft Edge.
+3. Feche o Monitor Serial da Arduino IDE.
+4. Clique em **Conectar** no painel.
+5. Selecione a porta serial correspondente ao Arduino.
+
+O painel utiliza a Web Serial API para receber os dados enviados pelo Arduino e atualizar as informações de monitoramento.
 
 ## Limitações conhecidas
 
-- Apenas o primeiro byte do UID é verificado
-- Uso de `delay()` bloqueia a leitura de sensores e tags durante alertas e movimento do servo
-- A classificação por cor depende da iluminação
+- A identificação RFID considera apenas o primeiro byte do UID.
+- Algumas operações utilizam `delay()`, o que pode interromper temporariamente a leitura de sensores e tags.
+- A classificação por cor pode sofrer interferência das condições de iluminação.
+- O alerta de possível presença humana é uma demonstração conceitual baseada na identificação da cor amarela.
 
-Melhorias previstas estão descritas no artigo (seção 6).
+> **Aviso de segurança:** este projeto é exclusivamente didático. O sistema de detecção de presença não substitui sensores industriais, dispositivos de proteção ou sistemas de segurança exigidos pela NR-12.
 
 ## Documentação
 
-Artigo completo: [`docs/Artigo_Esteira.pdf`](docs/Artigo_Esteira.pdf)
+O artigo completo apresenta o desenvolvimento, os componentes, a implementação e os resultados do projeto.
 
-## Autores
+[Consultar artigo completo (PDF)](docs/Artigo_Esteira.pdf)
 
-- Maycon Soares
-- Fabricio Rocha
-- Gustavo Silva
+## Autor
 
-Orientador: Prof. Dr. Rodrigo Cezar
+**Fabrício Rocha Souza Neves**
+
+**Instituição:** Centro Universitário de Belo Horizonte (UniBH)
+
+**Curso:** Engenharia de Software
 
 ## Licença
 
-[MIT](LICENSE)
+Este projeto está disponível sob a licença [MIT](LICENSE).
