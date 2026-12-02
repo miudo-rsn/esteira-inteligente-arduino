@@ -1,63 +1,98 @@
-// =====================================================
-// MONITORAMENTO DA ESTEIRA - JavaScript simplificado
-// =====================================================
+
+// ============================================================
+// PROJETO: ESTEIRA TRANSPORTADORA INTELIGENTE
+// ARQUIVO: script.js
+//
+// DESCRIÇÃO:
+// Responsável pela comunicação entre o Arduino e o painel web,
+// processamento dos dados recebidos, atualização dos indicadores,
+// exibição de alertas e registro dos eventos.
+//
+// COMUNICAÇÃO: Web Serial API
+// VELOCIDADE SERIAL: 115200 baud
+// ============================================================
 
 
-// =====================================================
-// PARTE 1 - VARIÁVEIS (as "caixinhas" que guardam valores)
-// =====================================================
+// ============================================================
+// 1. VARIÁVEIS DE CONTROLE
+// ============================================================
 
-let porta = null;          // a porta USB do Arduino
-let leitor = null;         // quem lê o que o Arduino manda
-let conectado = false;     // true = conectado, false = desconectado
+// Armazena a porta serial selecionada pelo usuário
+let porta = null;
 
-// Contagens que vêm do Arduino
+// Responsável pela leitura dos dados enviados pelo Arduino
+let leitor = null;
+
+// Controla o estado da conexão com o Arduino
+// true = conectado | false = desconectado
+let conectado = false;
+
+// Armazena as quantidades de pacotes recebidas do Arduino
 let corretosArduino = 0;
 let incorretosArduino = 0;
 
-// Diz se já existe um alerta aparecendo
+// Indica se existe um alerta sendo exibido no painel
 let alertaAtivo = false;
 
-// Guarda o "despertador" que esconde o alerta sozinho
+// Armazena o temporizador utilizado para esconder os alertas
 let temporizador = null;
 
 
-// =====================================================
-// PARTE 2 - PEGAR OS ELEMENTOS DO HTML
-// (cada um tem um id no index.html)
-// =====================================================
+// ============================================================
+// 2. REFERÊNCIAS AOS ELEMENTOS HTML
+// ============================================================
 
+// Obtém o botão responsável pela conexão com o Arduino
 const botaoConectar = document.getElementById("x");
 
+// Elementos responsáveis pela indicação da conexão
 const bolinha = document.getElementById("bolinha");
 const statusTexto = document.getElementById("status_texto");
 
+// Elementos utilizados na exibição dos alertas
 const caixaAlerta = document.getElementById("alertas");
 const alertaTitulo = document.getElementById("alerta_titulo");
 const alertaDetalhe = document.getElementById("alerta_detalhe");
 
+// Elementos responsáveis pela apresentação das contagens
 const numTotal = document.getElementById("num_total");
 const numCorretos = document.getElementById("num_corretos");
 const numIncorretos = document.getElementById("num_incorretos");
+
+// Elementos que apresentam as porcentagens dos pacotes
 const percCorretos = document.getElementById("perc_corretos");
 const percIncorretos = document.getElementById("perc_incorretos");
 
+// Área onde os eventos são registrados
 const listaEventos = document.getElementById("lista_eventos");
 
 
-// =====================================================
-// PARTE 3 - FUNÇÕES PEQUENAS (cada uma faz uma tarefa)
-// =====================================================
+// ============================================================
+// 3. FUNÇÕES AUXILIARES
+// ============================================================
 
-// Devolve a hora atual, por exemplo "14:32:08"
+
+// ------------------------------------------------------------
+// RETORNA O HORÁRIO ATUAL
+// ------------------------------------------------------------
+
 function horaAgora() {
+
+    // Obtém a data e o horário atuais
     let agora = new Date();
+
+    // Retorna o horário formatado conforme o padrão brasileiro
     return agora.toLocaleTimeString("pt-BR");
 }
 
 
-// Adiciona uma linha NO TOPO do registro de eventos
+// ------------------------------------------------------------
+// ADICIONA UM EVENTO AO HISTÓRICO
+// ------------------------------------------------------------
+
 function adicionarEvento(cor, tipo, detalhe) {
+
+    // Cria uma nova linha contendo horário, tipo e descrição
     let linhaNova =
         '<div class="linha">' +
             '<div class="hora">' + horaAgora() + '</div>' +
@@ -65,204 +100,417 @@ function adicionarEvento(cor, tipo, detalhe) {
             '<div class="detalhe">' + detalhe + '</div>' +
         '</div>';
 
-    // coloca a linha nova antes das que já existem
+    // Insere o novo evento no início do histórico,
+    // mantendo os registros mais recentes no topo
     listaEventos.innerHTML = linhaNova + listaEventos.innerHTML;
 }
 
 
-// Calcula e mostra os números nos cartões
+// ------------------------------------------------------------
+// ATUALIZA OS INDICADORES DE PACOTES
+// ------------------------------------------------------------
+
 function atualizarNumeros() {
+
+    // Obtém as quantidades atuais de pacotes
     let corretos = corretosArduino;
     let incorretos = incorretosArduino;
+
+    // Calcula a quantidade total de pacotes
     let total = corretos + incorretos;
 
+    // Inicializa as porcentagens
     let porcentagemCorretos = 0;
     let porcentagemIncorretos = 0;
 
-    // só calcula a porcentagem se existir pelo menos 1 pacote
-    // (não dá para dividir por zero)
+    // Calcula as porcentagens somente quando existe
+    // pelo menos um pacote registrado
     if (total > 0) {
+
         porcentagemCorretos = corretos / total * 100;
         porcentagemIncorretos = incorretos / total * 100;
     }
 
+    // Atualiza os números apresentados nos cards
     numTotal.innerText = total;
     numCorretos.innerText = corretos;
     numIncorretos.innerText = incorretos;
 
-    // toFixed(1) = 1 casa decimal | replace troca o ponto pela vírgula
+    // Formata as porcentagens com uma casa decimal
+    // e substitui o ponto pela vírgula
     percCorretos.innerText = porcentagemCorretos.toFixed(1).replace(".", ",");
     percIncorretos.innerText = porcentagemIncorretos.toFixed(1).replace(".", ",");
 }
 
 
-// Esconde a caixa vermelha de alerta
+// ------------------------------------------------------------
+// ESCONDE A CAIXA DE ALERTA
+// ------------------------------------------------------------
+
 function esconderAlerta() {
+
+    // Adiciona a classe responsável por ocultar o alerta
     caixaAlerta.classList.add("escondido");
+
+    // Indica que não existe mais um alerta ativo
     alertaAtivo = false;
 }
 
 
-// Mostra a caixa vermelha de alerta
+// ------------------------------------------------------------
+// EXIBE UM ALERTA NO PAINEL
+// ------------------------------------------------------------
+
 function mostrarAlerta(titulo, detalhe, cor, tipo) {
+
+    // Atualiza o título e a descrição do alerta
     alertaTitulo.innerText = titulo;
+
     alertaDetalhe.innerText = detalhe + " às " + horaAgora() + " · esteira deve ser parada";
 
-    caixaAlerta.classList.remove("escondido");   // faz a caixa aparecer
+    // Remove a classe que mantém o alerta escondido
+    caixaAlerta.classList.remove("escondido");
 
-    // Reinicia o "despertador": se o Arduino ficar 2,5 segundos sem
-    // mandar o alerta, a caixa some sozinha
+    // Cancela o temporizador anterior, caso exista
     clearTimeout(temporizador);
+
+    // Programa o desaparecimento do alerta após 2,5 segundos
+    // sem o recebimento de uma nova mensagem
     temporizador = setTimeout(esconderAlerta, 2500);
 
-    // só escreve no registro na PRIMEIRA mensagem do alerta
-    // (o Arduino repete a mensagem várias vezes)
+    // Registra o evento somente na primeira mensagem,
+    // evitando registros duplicados enquanto o Arduino
+    // continua enviando o mesmo alerta
     if (alertaAtivo == false) {
+
         adicionarEvento(cor, tipo, detalhe);
+
         alertaAtivo = true;
     }
 }
 
 
-// =====================================================
-// PARTE 4 - ENTENDER CADA LINHA QUE O ARDUINO ENVIA
-// =====================================================
+// ============================================================
+// 4. PROCESSAMENTO DOS DADOS RECEBIDOS DO ARDUINO
+// ============================================================
+
+// Analisa cada linha recebida pela comunicação serial
+// e executa a ação correspondente ao conteúdo da mensagem
 
 function tratarLinha(linha) {
 
+    // --------------------------------------------------------
+    // INICIALIZAÇÃO DO SISTEMA
+    // --------------------------------------------------------
+
+    // Identifica a mensagem enviada quando o Arduino inicia
     if (linha == "0,0,0") {
-        // O Arduino acabou de ligar: zera tudo
+
+        // Reinicia os contadores do painel
         corretosArduino = 0;
         incorretosArduino = 0;
+
+        // Atualiza os indicadores
         atualizarNumeros();
+
+        // Registra a inicialização no histórico
         adicionarEvento("cinza", "Sistema", "Arduino iniciou do zero");
     }
+
+
+    // --------------------------------------------------------
+    // ALERTA DE POSSÍVEL PRESENÇA NA ESTEIRA
+    // --------------------------------------------------------
+
     else if (linha.includes("PESSOA NA ESTEIRA")) {
-        mostrarAlerta("ALERTA: possível pessoa na esteira", "Cor amarela detectada", "rosa", "Alerta · pessoa");
+
+        // Exibe o alerta de identificação da cor amarela
+        mostrarAlerta(
+            "ALERTA: possível pessoa na esteira",
+            "Cor amarela detectada",
+            "rosa",
+            "Alerta · pessoa"
+        );
     }
+
+
+    // --------------------------------------------------------
+    // ALERTA DE PACOTE ACIMA DA ALTURA
+    // --------------------------------------------------------
+
     else if (linha.includes("ACIMA DA ALTURA")) {
-        mostrarAlerta("ALERTA: pacote acima da altura", "Pacote acima do limite", "amarelo", "Alerta · altura");
+
+        // Exibe o alerta de pacote acima do limite permitido
+        mostrarAlerta(
+            "ALERTA: pacote acima da altura",
+            "Pacote acima do limite",
+            "amarelo",
+            "Alerta · altura"
+        );
     }
+
+
+    // --------------------------------------------------------
+    // ATUALIZAÇÃO DOS PACOTES INCORRETOS
+    // --------------------------------------------------------
+
     else if (linha.includes("Pacotes incorretos")) {
-        // a linha é: "Pacotes incorretos (Jogados para fora): 3"
-        // split(":") corta o texto no ":" e [1] pega o pedaço depois dele
+
+        // Extrai o número localizado depois dos dois-pontos
+        // Exemplo: "Pacotes incorretos (Jogados para fora): 3"
         let numero = Number(linha.split(":")[1]);
 
+        // Verifica se houve aumento na quantidade de pacotes
         if (numero > incorretosArduino) {
+
+            // Registra o descarte no histórico
             adicionarEvento("laranja", "Pacote errado", "Descartado da esteira");
         }
+
+        // Atualiza a quantidade de pacotes incorretos
         incorretosArduino = numero;
+
+        // Atualiza os indicadores do painel
         atualizarNumeros();
     }
+
+
+    // --------------------------------------------------------
+    // ATUALIZAÇÃO DOS PACOTES CORRETOS
+    // --------------------------------------------------------
+
     else if (linha.includes("Pacotes corretos")) {
+
+        // Extrai a quantidade informada pelo Arduino
         let numero = Number(linha.split(":")[1]);
 
+        // Verifica se houve aumento na quantidade de pacotes
         if (numero > corretosArduino) {
+
+            // Registra a passagem do pacote no histórico
             adicionarEvento("verde", "Pacote correto", "Passou direto");
         }
+
+        // Atualiza a quantidade de pacotes corretos
         corretosArduino = numero;
+
+        // Atualiza os indicadores do painel
         atualizarNumeros();
     }
+
+
+    // --------------------------------------------------------
+    // ATIVAÇÃO DA ESTEIRA
+    // --------------------------------------------------------
+
     else if (linha.includes("Funcionario que ativou")) {
+
+        // Registra o funcionário responsável pela ativação
         adicionarEvento("verde", "Esteira ativada", linha);
     }
+
+
+    // --------------------------------------------------------
+    // DESATIVAÇÃO DA ESTEIRA
+    // --------------------------------------------------------
+
     else if (linha.includes("Funcionario que desativou")) {
+
+        // Registra o funcionário responsável pela desativação
         adicionarEvento("cinza", "Esteira desativada", linha);
     }
+
+
+    // --------------------------------------------------------
+    // IDENTIFICAÇÃO DE TAG NÃO AUTORIZADA
+    // --------------------------------------------------------
+
     else if (linha.includes("autorizada")) {
+
+        // Registra a tentativa de acesso não autorizada
         adicionarEvento("rosa", "Tag recusada", "Tag não autorizada");
     }
-    // qualquer outra linha é ignorada
+
+    // Qualquer mensagem que não corresponda às condições
+    // anteriores é ignorada pelo painel
 }
 
 
-// =====================================================
-// PARTE 5 - CONECTAR NO ARDUINO E LER OS DADOS
-// =====================================================
+// ============================================================
+// 5. CONEXÃO COM O ARDUINO
+// ============================================================
 
-// "async" = esta função precisa ESPERAR coisas (como o usuário escolher a porta)
-// "await" = espera terminar antes de ir para a próxima linha
+// Função assíncrona responsável por solicitar a porta serial,
+// estabelecer a conexão e iniciar a leitura dos dados
+
 async function conectar() {
 
-    // Só Chrome e Edge entendem "navigator.serial"
+    // Verifica se o navegador oferece suporte à Web Serial API
     if (!("serial" in navigator)) {
+
         alert("Seu navegador não suporta conexão com Arduino. Use o Google Chrome ou o Microsoft Edge.");
+
         return;
     }
 
-    // try = "tente fazer isso"
-    // catch = "se der erro, faça isso aqui"
+    // Tenta estabelecer a conexão com o Arduino
     try {
-        porta = await navigator.serial.requestPort();   // abre a janelinha para escolher a porta
-        await porta.open({ baudRate: 115200 });         // mesma velocidade do Serial.begin(115200)
+
+        // Abre a janela para o usuário selecionar a porta serial
+        porta = await navigator.serial.requestPort();
+
+        // Abre a porta utilizando a velocidade configurada
+        // no Arduino através de Serial.begin(115200)
+        await porta.open({ baudRate: 115200 });
+
     } catch (erro) {
+
+        // Exibe uma mensagem caso a conexão não seja estabelecida
         alert("Não foi possível conectar: " + erro.message);
+
         return;
     }
 
+    // Atualiza o estado da conexão
     conectado = true;
+
+    // Atualiza os indicadores visuais do cabeçalho
     statusTexto.innerText = "Arduino conectado";
-    bolinha.style.backgroundColor = "#4ADE80";   // verde
+
+    // Altera a bolinha para verde
+    bolinha.style.backgroundColor = "#4ADE80";
+
+    // Altera o texto do botão
     botaoConectar.innerText = "Desconectar";
 
-    lerDados();   // começa a ouvir o Arduino
+    // Inicia a leitura das informações enviadas pelo Arduino
+    lerDados();
 }
 
 
+// ============================================================
+// 6. LEITURA E TRATAMENTO DA COMUNICAÇÃO SERIAL
+// ============================================================
+
+// Função responsável por receber os dados enviados pelo Arduino,
+// separar as mensagens e encaminhá-las para o processamento
+
 async function lerDados() {
+
+    // Obtém o leitor da porta serial
     leitor = porta.readable.getReader();
-    let decodificador = new TextDecoder();   // transforma bytes em texto
-    let texto = "";                          // guarda o texto que chegou e ainda não foi usado
+
+    // Cria um decodificador para transformar os bytes recebidos
+    // em caracteres de texto
+    let decodificador = new TextDecoder();
+
+    // Armazena temporariamente os dados recebidos
+    let texto = "";
 
     try {
-        // repete "para sempre" até o usuário desconectar (aí o break para)
+
+        // Mantém a leitura ativa enquanto a conexão existir
         while (true) {
+
+            // Aguarda a chegada de novos dados pela porta serial
             let resultado = await leitor.read();
 
+            // Encerra a leitura caso não existam mais dados
             if (resultado.done) {
-                break;   // desconectou, sai do while
+                break;
             }
 
-            // junta o pedaço novo ao texto que já tínhamos
-            texto = texto + decodificador.decode(resultado.value, { stream: true });
+            // Converte os bytes recebidos em texto
+            // e adiciona ao conteúdo armazenado anteriormente
+            texto = texto + decodificador.decode(
+                resultado.value,
+                { stream: true }
+            );
 
-            // enquanto existir uma linha COMPLETA (terminada em \n), trata ela
+            // Processa todas as mensagens completas recebidas
+            // Cada mensagem é identificada pelo caractere de nova linha
             while (texto.includes("\n")) {
-                let posicao = texto.indexOf("\n");              // onde está o fim da linha
-                let linha = texto.slice(0, posicao).trim();     // pega a linha e tira espaços
-                texto = texto.slice(posicao + 1);               // remove a linha do texto
 
+                // Localiza a posição do próximo caractere de quebra
+                let posicao = texto.indexOf("\n");
+
+                // Extrai a mensagem e remove espaços desnecessários
+                let linha = texto.slice(0, posicao).trim();
+
+                // Remove a mensagem já processada do armazenamento
+                texto = texto.slice(posicao + 1);
+
+                // Encaminha a mensagem para a função de tratamento
                 tratarLinha(linha);
             }
         }
+
     } catch (erro) {
-        // acontece, por exemplo, se alguém puxar o cabo USB
+
+        // Trata possíveis erros durante a comunicação serial,
+        // como a desconexão inesperada do cabo USB
     }
 
-    // Terminou: fecha tudo com cuidado
+
+    // --------------------------------------------------------
+    // ENCERRAMENTO DA CONEXÃO
+    // --------------------------------------------------------
+
     try {
+
+        // Libera o leitor para permitir o fechamento da porta
         leitor.releaseLock();
+
+        // Fecha a comunicação serial com o Arduino
         await porta.close();
+
     } catch (erro) {
-        // se já estava fechada, tudo bem
+
+        // Evita interrupções caso a porta já esteja fechada
     }
 
+    // Esconde qualquer alerta que esteja sendo exibido
     esconderAlerta();
+
+    // Atualiza o estado da conexão
     conectado = false;
+
+    // Atualiza os indicadores visuais do cabeçalho
     statusTexto.innerText = "Arduino desconectado";
-    bolinha.style.backgroundColor = "#F87171";   // vermelho
+
+    // Altera a bolinha para vermelho
+    bolinha.style.backgroundColor = "#F87171";
+
+    // Restaura o texto original do botão
     botaoConectar.innerText = "Conectar";
 }
 
 
-// =====================================================
-// PARTE 6 - BOTÕES (o que acontece quando alguém clica)
-// =====================================================
+// ============================================================
+// 7. EVENTOS DOS BOTÕES
+// ============================================================
+
+// Define o comportamento do botão de conexão
+// Alterna entre conectar e desconectar o Arduino
 
 botaoConectar.onclick = function () {
+
+    // Verifica se já existe uma conexão ativa
     if (conectado) {
-        leitor.cancel();   // manda parar de ler (lerDados cuida do resto)
+
+        // Solicita o encerramento da leitura serial
+        // A função lerDados() realiza o fechamento da conexão
+
+        leitor.cancel();
+
     } else {
+
+        // Inicia o processo de conexão com o Arduino
         conectar();
     }
 };
+
+
+// ============================================================
+// FIM DO ARQUIVO script.js
+// ============================================================
