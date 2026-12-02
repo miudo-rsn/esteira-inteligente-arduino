@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento Esteira</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="web">
+
+        <!-- CABEÇALHO -->
+        <div id="cabeca">
+
+            <div id="titulo">
+                <b>Monitoramento da Esteira</b>
+                <div id="subtitulo">
+                    Contagem de pacotes e alertas em tempo real
+                </div>
+            </div>
+
+            <div id="status">
+                <div id="bolinha"></div>
+                <b id="status_texto">Arduino desconectado</b>
+            </div>
+
+            <button id="x">Conectar</button>
+
+        </div>
+
+
+        <!-- ALERTA (começa escondido) -->
+        <div id="alertas" class="escondido">
+
+            <div id="icon_alerta">⚠</div>
+
+            <div id="alerta">
+                <b id="alerta_titulo">ALERTA</b>
+                <div id="alerta_detalhe">
+                    Detalhe do alerta
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- TOTAIS DE PACOTES -->
+        <div id="pacotes">
+
+            <div id="totais">
+                <div class="card_titulo cinza">📦 Total de pacotes</div>
+                <div class="numero" id="num_total">0</div>
+                <div class="card_rodape">Contados desde o início</div>
+            </div>
+
+            <div id="corretos">
+                <div class="card_titulo verde">✓ Pacotes corretos</div>
+                <div class="numero" id="num_corretos">0</div>
+                <div class="card_rodape">Passaram direto · <span id="perc_corretos">0,0</span>%</div>
+            </div>
+
+            <div id="incorretos">
+                <div class="card_titulo laranja">✕ Pacotes errados</div>
+                <div class="numero" id="num_incorretos">0</div>
+                <div class="card_rodape">Jogados para fora · <span id="perc_incorretos">0,0</span>%</div>
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRO DE EVENTOS -->
+        <div id="registro">
+
+            <div id="registro_cabeca">
+                <b id="registro_titulo">Registro de eventos</b>
+            </div>
+
+            <div class="linha cabecalho">
+                <div class="hora">Hora</div>
+                <div class="tipo">Tipo</div>
+                <div class="detalhe">Detalhe</div>
+            </div>
+
+            <!-- As linhas de evento são colocadas aqui pelo JavaScript -->
+            <div id="lista_eventos"></div>
+
+        </div>
+
+    </div>
+
+    <!-- O JavaScript fica por último, depois de todo o HTML -->
+    <script src="script.js"></script>
+</body>
+</html>

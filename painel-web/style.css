@@ -1,0 +1,203 @@
+body{
+    background-color: #0F172A;
+    font-family: Inter, system-ui, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 30px 0;
+}
+
+#web{
+    max-width: 80%;
+    margin: auto;
+}
+
+
+
+.verde{ color: #4ADE80; }
+.laranja{ color: #FB923C; }
+.amarelo{ color: #FACC15; }
+.rosa{ color: #FCA5A5; }
+.cinza{ color: #A8B3C5; }
+
+
+
+#cabeca{
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#titulo{
+    color: white;
+    font-size: 28px;
+}
+
+#subtitulo{
+    color: #A8B3C5;
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+#status{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 50px;
+    margin-left: auto;
+    margin-right: 10px;
+    background-color: #1E293B;
+    color: white;
+    font-size: 14px;
+    padding: 10px 15px;
+}
+
+#bolinha{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #F87171;
+}
+
+#x{
+    background-color: transparent;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+
+#alertas{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #7F1D1D;
+    border: 2px solid #F87171;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+#icon_alerta{
+    font-size: 36px;
+    color: white;
+}
+
+#alerta{
+    font-size: 20px;
+    color: white;
+}
+
+#alerta_detalhe{
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 4px;
+    color: #FECACA;
+}
+
+
+
+
+#pacotes{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#totais, #corretos, #incorretos{
+    flex: 1;
+    background-color: #1E293B;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+#corretos{
+    border-top: 4px solid #4ADE80;
+}
+
+#incorretos{
+    border-top: 4px solid #FB923C;
+}
+
+.card_titulo{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.numero{
+    color: white;
+    font-size: 72px;
+    font-weight: 800;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.card_rodape{
+    color: #A8B3C5;
+    font-size: 16px;
+}
+
+
+
+#registro{
+    background-color: #1E293B;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+#registro_cabeca{
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#registro_titulo{
+    font-size: 22px;
+}
+
+.linha{
+    display: flex;
+    padding: 18px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 18px;
+}
+
+.linha.ultima{
+    border-bottom: none;
+}
+
+.linha.cabecalho{
+    color: #A8B3C5;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hora{
+    width: 150px;
+    color: #CBD5E1;
+}
+
+.tipo{
+    width: 250px;
+}
+
+.detalhe{
+    flex: 1;
+}
+
+
+/* Esconde qualquer elemento que tenha a classe "escondido" */
+.escondido{
+    display: none !important;
+}
+
+/* A ultima linha da lista nao precisa de linha embaixo */
+.linha:last-child{
+    border-bottom: none;
+}
